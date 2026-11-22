@@ -12,9 +12,11 @@ implementation detail and may change without a major-version bump.
 | [`getKey`](#key-normalisation) | Customise how caller-supplied keys are normalised (case fold + separator trim by default). |
 | [`setOptions`](#adding-new-options) | Recognise new option keys, validate them, then delegate to the parent for built-in handling. |
 
-Both are called from the constructor and from every public
-mutator (`get`, `set`, `has`, `remove`), so overrides take effect
-on the entire surface without further plumbing.
+`getKey()` runs on the caller-supplied key in `get`, `set`, `has`
+and `remove` (and therefore through the `ArrayAccess` methods).
+`setOptions()` runs from the constructor. Overrides take effect
+there without further plumbing; `merge()` and `replace()` do not
+call `getKey()`.
 
 ## Key normalisation
 
@@ -184,25 +186,25 @@ final class ReadOnlyBag implements ParameterBagInterface
 {
     public function __construct(private ParameterBagInterface $inner) {}
 
-    public function get(string $key, $default = null) { return $this->inner->get($key, $default); }
-    public function has(string $key): bool             { return $this->inner->has($key); }
-    public function all(): array                       { return $this->inner->all(); }
-    public function isEmpty(): bool                    { return $this->inner->isEmpty(); }
-    public function keys(): array                      { return $this->inner->keys(); }
-    public function values(): array                    { return $this->inner->values(); }
-    public function count(): int                       { return $this->inner->count(); }
-    public function getIterator(): \Traversable        { return $this->inner->getIterator(); }
-    public function offsetExists($o): bool             { return $this->inner->offsetExists($o); }
-    public function offsetGet($o)                      { return $this->inner->offsetGet($o); }
+    public function get(string $key, $default = null)   { return $this->inner->get($key, $default); }
+    public function has(string $key): bool              { return $this->inner->has($key); }
+    public function all(): array                        { return $this->inner->all(); }
+    public function isEmpty(): bool                     { return $this->inner->isEmpty(); }
+    public function keys(): array                       { return $this->inner->keys(); }
+    public function values(): array                     { return $this->inner->values(); }
+    public function count(): int                        { return $this->inner->count(); }
+    public function getIterator(): \Traversable         { return $this->inner->getIterator(); }
+    public function offsetExists(mixed $o): bool        { return $this->inner->offsetExists($o); }
+    public function offsetGet(mixed $o): mixed          { return $this->inner->offsetGet($o); }
 
-    public function set(string $key, $value): self     { throw new \LogicException('read-only'); }
-    public function remove(string ...$keys): self      { throw new \LogicException('read-only'); }
-    public function merge(...$merge): self             { throw new \LogicException('read-only'); }
-    public function replace(array $data): self         { throw new \LogicException('read-only'); }
-    public function clear(): void                      { throw new \LogicException('read-only'); }
-    public function close(): void                      { throw new \LogicException('read-only'); }
-    public function offsetSet($o, $v): void            { throw new \LogicException('read-only'); }
-    public function offsetUnset($o): void              { throw new \LogicException('read-only'); }
+    public function set(string $key, $value): self      { throw new \LogicException('read-only'); }
+    public function remove(string ...$keys): self       { throw new \LogicException('read-only'); }
+    public function merge(...$merge): self              { throw new \LogicException('read-only'); }
+    public function replace(array $data): self          { throw new \LogicException('read-only'); }
+    public function clear(): void                       { throw new \LogicException('read-only'); }
+    public function close(): void                       { throw new \LogicException('read-only'); }
+    public function offsetSet(mixed $o, mixed $v): void { throw new \LogicException('read-only'); }
+    public function offsetUnset(mixed $o): void         { throw new \LogicException('read-only'); }
 }
 ```
 

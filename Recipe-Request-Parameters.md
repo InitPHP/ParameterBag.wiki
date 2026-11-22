@@ -58,9 +58,6 @@ $headers->get('http_authorization');  // same value
 $headers->get('Http_Authorization');  // same value
 ```
 
-> On PHP < 8.0, replace `str_starts_with` with
-> `strncmp($name, 'HTTP_', 5) === 0`.
-
 If you'd rather expose headers under their HTTP names (without the
 `HTTP_` prefix and with dashes), normalise as you build the bag:
 

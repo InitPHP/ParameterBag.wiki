@@ -139,21 +139,16 @@ The parent's strict validator only sees keys it recognises.
 
 ## PHP / tooling
 
-### Does it work on PHP 7.4?
+### Which PHP versions are supported?
 
-Yes — CI runs the matrix on 7.4, 8.0, 8.1, 8.2, 8.3, and 8.4. The
-`#[\ReturnTypeWillChange]` attribute on `offsetGet()` parses as a
-no-op comment on 7.4 and suppresses the PHP 8.1+ deprecation
-warning the standard `ArrayAccess` interface would otherwise emit.
-
-### Does it work on PHP 8.4?
-
-Yes. CI covers it.
+PHP 8.2 and later. `composer.json` requires `^8.2`, and CI runs the
+test matrix on 8.2, 8.3, 8.4 and 8.5. Releases up to and including
+2.0.0 also supported PHP 7.4 and 8.0 – 8.1.
 
 ### What's the PHPStan level?
 
-Level 8 (the strictest non-experimental level on PHPStan 1.x), and
-the codebase is clean at that level — no baseline, no ignores.
+Level 8, configured in `phpstan.neon.dist`, which analyses both
+`src` and `tests`.
 
 ### Where are the tests?
 
@@ -164,17 +159,15 @@ cases, and the standard interfaces.
 
 ## Versioning
 
-### Will v2 see breaking changes again?
+### How are breaking changes versioned?
 
-Not within the v2 line. Anything that breaks the public contract
-(class, interface, protected hooks, exception types) requires a
-major bump to v3. Private helpers and the static sentinel are
-implementation detail and may change in minor releases.
-
-### When is v3 due?
-
-There is no v3 on the roadmap. v1 is in maintenance mode
-(security-only); v2 is the active line.
+The project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+Anything that breaks the public contract (class, interface,
+protected hooks, exception types, minimum PHP version) belongs in a
+major release. Private helpers and the static sentinel are
+implementation detail and may change in minor releases. The
+[CHANGELOG](https://github.com/InitPHP/ParameterBag/blob/main/CHANGELOG.md)
+lists what changed in each release.
 
 ## Other
 

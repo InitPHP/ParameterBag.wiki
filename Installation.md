@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| PHP | `^7.4 \|\| ^8.0` (tested up to 8.4) |
+| PHP | `^8.2` (tested on 8.2 – 8.5) |
 | Extensions | None |
 | Runtime dependencies | None |
 
@@ -52,12 +52,10 @@ requires `vendor/autoload.php` before instantiating the bag.
 
 Every PR runs the test matrix against:
 
-- PHP 7.4
-- PHP 8.0
-- PHP 8.1
 - PHP 8.2
 - PHP 8.3
 - PHP 8.4
+- PHP 8.5
 
 If you discover a regression on a supported version, please
 [file an issue](https://github.com/InitPHP/ParameterBag/issues/new) and

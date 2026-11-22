@@ -179,7 +179,7 @@ Sibling keys at every depth are preserved in multi mode — see
   rows, pass `['isMulti' => false]` explicitly.
 - **Changing the separator after construction.** The constructor is
   the only supported entry point. If you need runtime reconfiguration,
-  subclass and override [`setOptions`](Extending#setoptions).
+  subclass and override [`setOptions`](Extending#adding-new-options).
 - **Indexing into a scalar.** `set('user', 'alice')` then
   `get('user.name')` always returns the default. The bag never
   probes inside strings, integers, or floats.

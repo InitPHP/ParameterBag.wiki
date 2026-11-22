@@ -4,9 +4,9 @@ The full surface of `InitPHP\ParameterBag\ParameterBag` and
 `InitPHP\ParameterBag\ParameterBagInterface`. Behavioural deep-dives
 are linked into the [Core Usage](Basic-Usage) section.
 
-> Signatures below show the **PHP 8** form for readability.
-> In PHP 7.4 the union types live in the PHPDoc, not the signature
-> — the library itself runs on PHP 7.4 without modification.
+> Parameters and return values typed `mixed` or as a union below are
+> declared in PHPDoc, not in the native signature; the signatures in
+> the source leave them untyped.
 
 ---
 
@@ -220,10 +220,10 @@ work too (e.g. `$bag[42]`). Appending without a key
 (`$bag[] = $value`) raises
 `ParameterBagInvalidArgumentException`.
 
-`offsetGet` is marked `#[\ReturnTypeWillChange]` to suppress the PHP
-8.1+ deprecation warning that the standard `ArrayAccess` interface
-would otherwise emit; the attribute parses as a no-op comment under
-PHP 7.4.
+`offsetGet` is marked `#[\ReturnTypeWillChange]` because its
+signature leaves the return type untyped; the attribute suppresses the
+PHP 8.1+ deprecation notice that the standard `ArrayAccess` interface
+would otherwise emit.
 
 ### `clear`
 

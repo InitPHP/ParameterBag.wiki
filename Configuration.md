@@ -40,7 +40,8 @@ new ParameterBag([]);                         // flat (no data to detect from)
 
 Auto-detection is conservative: any nested array anywhere in the
 top-level payload flips the switch. If your "list of records"
-payload looks like `[['id' => 1], ['id' => 2]]`, multi mode will be
+payload is a list of records (every element is itself an array, such as
+`['id' => 1]` and `['id' => 2]`), multi mode will be
 auto-enabled — pass `['isMulti' => false]` if you want literal
 indexing instead.
 

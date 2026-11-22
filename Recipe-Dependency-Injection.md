@@ -49,10 +49,6 @@ final class MailerFactory
 }
 ```
 
-> The snippet uses PHP 8 constructor property promotion + `readonly`.
-> On PHP 7.4, declare the property explicitly and assign in the
-> constructor body. The dependency itself is the same.
-
 ## Multi-bag layouts
 
 Some applications want a separate bag per concern (config,
